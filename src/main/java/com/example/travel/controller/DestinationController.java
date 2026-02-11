@@ -1,6 +1,5 @@
 package com.example.travel.controller;
 
-import com.example.travel.aspect.LogExecutionTime;
 import com.example.travel.entity.Destination;
 import com.example.travel.service.DestinationService;
 import lombok.RequiredArgsConstructor;
@@ -18,28 +17,24 @@ public class DestinationController {
 
     // 전체 조회
     @GetMapping
-    @LogExecutionTime
     public List<Destination> getAllDestinations() {
         return destinationService.getAllDestinations();
     }
 
     // 단건 조회
     @GetMapping("/{id}")
-    @LogExecutionTime
     public Destination getDestination(@PathVariable Long id) {
         return destinationService.getDestination(id);
     }
 
     // 생성
     @PostMapping
-    @LogExecutionTime
     public Destination createDestination(@RequestBody Destination destination) {
         return destinationService.createDestination(destination);
     }
 
     // 수정
     @PutMapping("/{id}")
-    @LogExecutionTime
     public Destination updateDestination(
             @PathVariable Long id,
             @RequestBody Destination destination) {
@@ -48,7 +43,6 @@ public class DestinationController {
 
     // 삭제
     @DeleteMapping("/{id}")
-    @LogExecutionTime
     public ResponseEntity<Void> deleteDestination(@PathVariable Long id) {
         destinationService.deleteDestination(id);
         return ResponseEntity.ok().build();
