@@ -47,4 +47,22 @@ public class DestinationController {
         destinationService.deleteDestination(id);
         return ResponseEntity.ok().build();
     }
+
+    // 국가로 검색
+    @GetMapping("/country/{country}")
+    public List<Destination> getDestinationsByCountry(@PathVariable String country) {
+        return destinationService.getDestinationsByCountry(country);
+    }
+
+    // 키워드 검색
+    @GetMapping("/search")
+    public List<Destination> searchDestinations(@RequestParam String keyword) {
+        return destinationService.searchDestinations(keyword);
+    }
+
+    // 평점 높은 순
+    @GetMapping("/top-rated")
+    public List<Destination> getTopRatedDestinations() {
+        return destinationService.getTopRatedDestinations();
+    }
 }

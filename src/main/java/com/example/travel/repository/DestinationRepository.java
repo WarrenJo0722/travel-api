@@ -3,12 +3,10 @@ package com.example.travel.repository;
 import com.example.travel.entity.Destination;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.util.List;
 
-@Repository
 public interface DestinationRepository extends JpaRepository<Destination, Long> {
 
     // 국가로 검색

@@ -2,12 +2,14 @@ package com.example.travel.service;
 
 import com.example.travel.entity.Destination;
 import com.example.travel.repository.DestinationRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class DestinationService {
@@ -49,5 +51,23 @@ public class DestinationService {
     @Transactional
     public void deleteDestination(Long id) {
         destinationRepository.deleteById(id);
+    }
+
+    // 국가로 검색
+    public List<Destination> getDestinationsByCountry(String country) {
+        log.info("국가별 여행지 조회 - {}", country);
+        return destinationRepository.findByCountry(country);
+    }
+
+    // 키워드 검색
+    public List<Destination> searchDestinations(String keyword) {
+        log.info("여행지 검색 - 키워드: {}", keyword);
+        return destinationRepository.findByNameContaining(keyword);
+    }
+
+    // 평점 높은 순
+    public List<Destination> getTopRatedDestinations() {
+        log.info("평점 높은 여행지 조회");
+        return destinationRepository.findAllOrderByRatingDesc();
     }
 }
