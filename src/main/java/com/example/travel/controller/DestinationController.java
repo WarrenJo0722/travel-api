@@ -6,7 +6,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/destinations")
@@ -22,10 +24,33 @@ public class DestinationController {
     }
 
     // 단건 조회
+//    @GetMapping("/{id}")
+//    public Destination getDestination(@PathVariable Long id) {
+//        return destinationService.getDestination(id);
+//    }
+
+    // 단건 조회 (시간 측정)
     @GetMapping("/{id}")
-    public Destination getDestination(@PathVariable Long id) {
-        return destinationService.getDestination(id);
+    public Map<String, Object> getDestination(@PathVariable Long id) {
+        // 시작 시간
+        long startTime = System.currentTimeMillis();
+
+        // 여행지 조회
+        Destination destination = destinationService.getDestination(id);
+
+        // 종료 시간
+        long endTime = System.currentTimeMillis();
+        long duration = endTime - startTime;
+
+        // 응답 구성
+        Map<String, Object> response = new HashMap<>();
+        response.put("destination", destination);
+        response.put("responseTime", duration + "ms");
+        response.put("cached", duration < 1000); // 1초 미만이면 캐시에서 가져온 것
+
+        return response;
     }
+
 
     // 생성
     @PostMapping
